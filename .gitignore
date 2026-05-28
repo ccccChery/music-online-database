@@ -1,0 +1,17 @@
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+dataSources.xml
+dataSources.local.xml
+workspace.xml
+
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+dataSources.xml
+dataSources.local.xml
+workspace.xml

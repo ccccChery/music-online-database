@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'User primary key',
+  `username` VARCHAR(50) NOT NULL COMMENT 'Unique login name',
+  `email` VARCHAR(100) NOT NULL COMMENT 'Unique login email',
+  `password_hash` VARCHAR(255) NOT NULL COMMENT 'Hashed password value',
+  `display_name` VARCHAR(100) NOT NULL COMMENT 'Public display name',
+  `phone` VARCHAR(30) DEFAULT NULL COMMENT 'Contact phone number',
+  `country` VARCHAR(100) DEFAULT NULL COMMENT 'Default country',
+  `city` VARCHAR(100) DEFAULT NULL COMMENT 'Default city',
+  `address_line1` VARCHAR(255) DEFAULT NULL COMMENT 'Default address line 1',
+  `address_line2` VARCHAR(255) DEFAULT NULL COMMENT 'Default address line 2',
+  `postcode` VARCHAR(30) DEFAULT NULL COMMENT 'Default postcode',
+  `account_status` VARCHAR(20) NOT NULL DEFAULT 'ACTIVE' COMMENT 'ACTIVE or SUSPENDED',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Creation time',
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT 'Last update time',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_users_username` (`username`),
+  UNIQUE KEY `uk_users_email` (`email`),
+  KEY `idx_users_account_status` (`account_status`),
+  CONSTRAINT `chk_users_account_status` CHECK (`account_status` IN ('ACTIVE', 'SUSPENDED'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Registered buyers and approved retailers';
